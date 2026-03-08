@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Vegetables | GreenBasket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6f9f7;
+      color: #333;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: #2a902f;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .3px;
+    }
+
+    .menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart-link span {
+      background: #e23744;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* ===== Page Title ===== */
+    .page-title {
+      text-align: center;
+      padding: 30px 10px 10px;
+    }
+
+    .page-title h1 {
+      color: #2a902f;
+      font-size: 32px;
+    }
+
+    /* ===== Filters ===== */
+    .filters {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .filters select {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    /* ===== Grid ===== */
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.3);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(5px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+    }
+
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      color: #2a902f;
+      font-weight: 700;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2a902f;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ===== Mobile ===== */
+    @media(max-width:600px) {
+      .page-title h1 {
+        font-size: 26px;
+      }
+    }
+
+    /* ===== Mobile: 2 items per row ===== */
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .card img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .card h3 {
+        font-size: 14px;
+      }
+
+      .price {
+        font-size: 13px;
+      }
+
+      .card button {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+    }
+    
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">GB</div>
+      <span class="logo-text">GreenBasket</span>
+    </div>
+    <div class="menu">
+      <a href="cart.html" class="cart-link">Cart <span id="cartCount">0</span></a>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <h1>Fresh Vegetables</h1>
+    <p>Daily fresh vegetables directly from farms</p>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search vegetables..." onkeyup="searchItems()" />
+  </div>
+
+
+  <!-- FILTER -->
+  <div class="filters">
+    <select id="categoryFilter" onchange="filterVeg()">
+      <option value="all">All Vegetables</option>
+      <option value="normal">Normal Vegetables</option>
+      <option value="root">Root Vegetables</option>
+    </select>
+  </div>
+
+  <!-- VEGETABLE GRID -->
+  <div class="grid" id="vegGrid">
+
+    <!-- NORMAL VEGETABLES (10) -->
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/bhindi.jpg" alt="bhindi">
+      <h3>Bhindi</h3>
+      <div class="price">₹60 / kg</div>
+      <button onclick="addToCart('Bhindi',60)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/baigan.webp" alt="baingan">
+      <h3>Baingan</h3>
+      <div class="price">₹40 / kg</div>
+      <button onclick="addToCart('Baingan',40)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/Hari mirchi.webp" alt="hari mirch">
+      <h3>Hari Mirch</h3>
+      <div class="price">₹55 / kg</div>
+      <button onclick="addToCart('Hari Mirch',55)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/shimla mirch.jpg" alt="shimla mirch">
+      <h3>Shimla Mirch</h3>
+      <div class="price">₹80 / kg</div>
+      <button onclick="addToCart('Shimla Mirch',80)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/kheera.jpg" alt="kheera">
+      <h3>Kheera</h3>
+      <div class="price">₹30 / kg</div>
+      <button onclick="addToCart('Kheera',30)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/tamatar.webp" alt="tamatar">
+      <h3>Tamatar</h3>
+      <div class="price">₹25 / kg</div>
+      <button onclick="addToCart('Tamatar',25)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/Parwal.jpg" alt="Parwal">
+      <h3>Parwal</h3>
+      <div class="price">₹70 / kg</div>
+      <button onclick="addToCart('Parwal',70)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/tinda.jpg" alt="tinda">
+      <h3>Tinda</h3>
+      <div class="price">₹50 / kg</div>
+      <button onclick="addToCart('Tinda',50)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/lauki.jpg" alt="lauki">
+      <h3>Lauki</h3>
+      <div class="price">₹35 / piece</div>
+      <button onclick="addToCart('Lauki',35)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="normal">
+      <img src="images/vegetables-img/karela.jpg" alt="karela">
+      <h3>Karela</h3>
+      <div class="price">₹60 / kg</div>
+      <button onclick="addToCart('Karela',60)">Add to Cart</button>
+    </div>
+
+    <!-- ROOT VEGETABLES (10) -->
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/aloo.jpg" alt="aloo">
+      <h3>Aloo</h3>
+      <div class="price">₹25 / kg</div>
+      <button onclick="addToCart('Aloo',25)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/pyaz.jpg" alt="pyaaz">
+      <h3>Pyaaz</h3>
+      <div class="price">₹30 / kg</div>
+      <button onclick="addToCart('Pyaaz',30)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/gajar.jpg" alt="gajar">
+      <h3>Gajar</h3>
+      <div class="price">₹40 / kg</div>
+      <button onclick="addToCart('Gajar',40)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/shalgam.jpg" alt="shalgam">
+      <h3>Shalgam</h3>
+      <div class="price">₹45 / kg</div>
+      <button onclick="addToCart('Shalgam',45)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/Chukandar.jpg" alt="Chukandar">
+      <h3>Chukandar</h3>
+      <div class="price">₹50 / kg</div>
+      <button onclick="addToCart('Chukandar',50)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/mooli.jpg" alt="mooli">
+      <h3>Mooli</h3>
+      <div class="price">₹35 / kg</div>
+      <button onclick="addToCart('Mooli',35)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/arbi.jpg" alt="arbi">
+      <h3>Arbi</h3>
+      <div class="price">₹55 / kg</div>
+      <button onclick="addToCart('Arbi',55)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/adrak.jpg" alt="adrak">
+      <h3>Adrak</h3>
+      <div class="price">₹120 / kg</div>
+      <button onclick="addToCart('Adrak',120)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/lehsun.jpg" alt="lehsun">
+      <h3>Lehsun</h3>
+      <div class="price">₹200 / kg</div>
+      <button onclick="addToCart('Lehsun',200)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal" data-category="root">
+      <img src="images/vegetables-img/haldi.jpg" alt="haldi">
+      <h3>Haldi</h3>
+      <div class="price">₹150 / kg</div>
+      <button onclick="addToCart('Haldi',150)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function addToCart(name, price) {
+      const item = cart.find(i => i.name === name);
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function filterVeg() {
+      const value = document.getElementById("categoryFilter").value;
+      document.querySelectorAll(".card").forEach(card => {
+        card.style.display =
+          (value === "all" || card.dataset.category === value) ? "block" : "none";
+      });
+    }
+
+    updateCartCount();
+
+    function revealOnScroll() {
+      document.querySelectorAll(".reveal").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

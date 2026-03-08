@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leafy Greens | GreenBasket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6f9f7;
+      color: #333;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: #2a902f;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .3px;
+    }
+
+    .cart-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart-link span {
+      background: #e23744;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* ===== Page Title ===== */
+    .page-title {
+      text-align: center;
+      padding: 30px 10px 20px;
+    }
+
+    .page-title h1 {
+      color: #2a902f;
+      font-size: 32px;
+    }
+
+    .page-title p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    /* ===== Grid ===== */
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.3);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(5px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .card h3 {
+      margin-bottom: 6px;
+    }
+
+    .price {
+      color: #2a902f;
+      font-weight: 700;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2a902f;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ===== Mobile ===== */
+    @media(max-width:600px) {
+      .page-title h1 {
+        font-size: 26px;
+      }
+    }
+
+    /* ===== Mobile: 2 items per row ===== */
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .card img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .card h3 {
+        font-size: 14px;
+      }
+
+      .price {
+        font-size: 13px;
+      }
+
+      .card button {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">GB</div>
+      <span class="logo-text">GreenBasket</span>
+    </div>
+    <a href="cart.html" class="cart-link">
+      Cart <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <div class="page-title">
+    <h1>Leafy Greens</h1>
+    <p>Fresh • Nutritious • Daily harvested greens</p>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search vegetables..." onkeyup="searchItems()" />
+  </div>
+
+
+  <div class="grid">
+
+    <!-- 20 LEAFY GREEN ITEMS -->
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/palak.jpg" alt="palak">
+      <h3>Palak</h3>
+      <div class="price">₹30 / bunch</div><button onclick="addToCart('Palak',30)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/methi.jpg" alt="methi">
+      <h3>Methi</h3>
+      <div class="price">₹25 / bunch</div><button onclick="addToCart('Methi',25)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/dhaniya.jpg" alt="dhaniya">
+      <h3>Dhaniya</h3>
+      <div class="price">₹5 / bunch</div><button onclick="addToCart('Dhaniya',5)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/pudina.jpg" alt="pudina">
+      <h3>Pudina</h3>
+      <div class="price">₹20 / bunch</div><button onclick="addToCart('Pudina',20)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Sarson Saag.jpg" alt="sarson saag">
+      <h3>Sarson Saag</h3>
+      <div class="price">₹35 / bunch</div><button onclick="addToCart('Sarson Saag',35)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/bathua.jpg" alt="bathua">
+      <h3>Bathua</h3>
+      <div class="price">₹30 / bunch</div><button onclick="addToCart('Bathua',30)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Chaulai Saag.jpg" alt="chaulai saag">
+      <h3>Chaulai Saag</h3>
+      <div class="price">₹25 / bunch</div><button onclick="addToCart('Chaulai Saag',25)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Tandulja Bhaji.jpg" alt="tandulja bhaji">
+      <h3>Tandulja Bhaji</h3>
+      <div class="price">₹28 / bunch</div><button onclick="addToCart('Tandulja Bhaji',28)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Shepu Bhaji.jpg" alt="shepu bhaji">
+      <h3>Shepu Bhaji</h3>
+      <div class="price">₹30 / bunch</div><button onclick="addToCart('Shepu Bhaji',30)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Chakwat Bhaji.jpg" alt="chawat bhaji">
+      <h3>Chakwat Bhaji</h3>
+      <div class="price">₹32 / bunch</div><button onclick="addToCart('Chakwat Bhaji',32)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Rajgira Leaves.jpg" alt="rajgira leaves">
+      <h3>Rajgira Leaves</h3>
+      <div class="price">₹35 / bunch</div><button onclick="addToCart('Rajgira Leaves',35)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Basale Soppu.jpg" alt="basale soppu">
+      <h3>Basale Soppu</h3>
+      <div class="price">₹40 / bunch</div><button onclick="addToCart('Basale Soppu',40)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Gongura.jpg" alt="gongura">
+      <h3>Gongura</h3>
+      <div class="price">₹45 / bunch</div><button onclick="addToCart('Gongura',45)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Agathi Keerai.jpg" alt="agathi keerai">
+      <h3>Agathi Keerai</h3>
+      <div class="price">₹50 / bunch</div><button onclick="addToCart('Agathi Keerai',50)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Murungai Keerai.jpg" alt="murungai keerai">
+      <h3>Murungai Keerai</h3>
+      <div class="price">₹45 / bunch</div><button onclick="addToCart('Murungai Keerai',45)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Ponnanganni Keerai.jpg" alt="ponnanganni keerai">
+      <h3>Ponnanganni Keerai</h3>
+      <div class="price">₹40 / bunch</div><button onclick="addToCart('Ponnanganni Keerai',40)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Arai Keerai.jpg" alt="arai keerai">
+      <h3>Arai Keerai</h3>
+      <div class="price">₹38 / bunch</div><button onclick="addToCart('Arai Keerai',38)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Manathakkali Keerai.jpg" alt="manathakkali keerai">
+      <h3>Manathakkali Keerai</h3>
+      <div class="price">₹42 / bunch</div><button onclick="addToCart('Manathakkali Keerai',42)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Kulfa Saag.jpg" alt="kulfa saag">
+      <h3>Kulfa Saag</h3>
+      <div class="price">₹30 / bunch</div><button onclick="addToCart('Kulfa Saag',30)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/leafy-green-img/Lal Saag.jpg" alt="lal saag">
+      <h3>Lal Saag</h3>
+      <div class="price">₹35 / bunch</div><button onclick="addToCart('Lal Saag',35)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function addToCart(name, price) {
+      const item = cart.find(i => i.name === name);
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    updateCartCount();
+
+    function revealOnScroll() {
+      document.querySelectorAll(".reveal").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

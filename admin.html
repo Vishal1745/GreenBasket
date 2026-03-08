@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | GreenBasket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif
+    }
+
+    body {
+      background: #f6f9f7
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #2a902f;
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      background: #fff;
+      color: #000;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .logout {
+      background: #e23744;
+      border: none;
+      padding: 10px 16px;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stat {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+    }
+
+    .stat h3 {
+      color: #777;
+      font-size: 15px
+    }
+
+    .stat p {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2a902f
+    }
+
+    /* ===== TABLE ===== */
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+      margin-top: 25px;
+    }
+
+    .card h3 {
+      color: #2a902f;
+      margin-bottom: 15px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f0f7f0
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="logo">GB</div>
+      <h2>Admin Panel</h2>
+    </div>
+    <button class="logout" onclick="logout()">Logout</button>
+  </header>
+
+  <div class="container">
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat">
+        <h3>Total Users</h3>
+        <p id="totalUsers">0</p>
+      </div>
+      <div class="stat">
+        <h3>Total Orders</h3>
+        <p id="totalOrders">0</p>
+      </div>
+      <div class="stat">
+        <h3>Total Revenue</h3>
+        <p id="revenue">₹0</p>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="card">
+      <h3>All Orders</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Mobile</th>
+            <th>Items</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    /* 🔐 PROTECT PAGE */
+    if (localStorage.getItem("isAdmin") !== "true") {
+      window.location.href = "admin-login.html";
+    }
+
+    /* STORAGE KEYS */
+    const USERS_KEY = "greenBasketUsers";
+    const ORDERS_KEY = "greenBasketOrders";
+
+    /* DOM ELEMENTS */
+    const totalUsersEl = document.getElementById("totalUsers");
+    const totalOrdersEl = document.getElementById("totalOrders");
+    const revenueEl = document.getElementById("revenue");
+    const ordersTable = document.getElementById("ordersTable");
+
+    /* ===== LOAD DASHBOARD ===== */
+    function loadDashboard() {
+      const users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+
+      /* STATS */
+      totalUsersEl.textContent = users.length;
+      totalOrdersEl.textContent = orders.length;
+
+      const revenue = orders.reduce((sum, o) => sum + o.total, 0);
+      revenueEl.textContent = "₹" + revenue;
+
+      /* TABLE */
+      ordersTable.innerHTML = "";
+      orders.slice().reverse().forEach(order => {
+        ordersTable.innerHTML += `
+      <tr>
+        <td>${order.date}</td>
+        <td>${order.mobile}</td>
+        <td>${order.items.length}</td>
+        <td>₹${order.total}</td>
+      </tr>
+    `;
+      });
+    }
+
+    /* INITIAL LOAD */
+    loadDashboard();
+
+    /* 🔥 AUTO UPDATE WHEN STORAGE CHANGES */
+    window.addEventListener("storage", (event) => {
+      if (event.key === ORDERS_KEY || event.key === USERS_KEY) {
+        loadDashboard();
+      }
+    });
+
+    /* EXTRA SAFETY: REFRESH EVERY 2 SECONDS */
+    setInterval(loadDashboard, 2000);
+
+    /* LOGOUT */
+    function logout() {
+      localStorage.removeItem("isAdmin");
+      window.location.href = "admin-login.html";
+    }
+  </script>
+  >
+
+</body>
+
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | GreenBasket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6f9f7;
+      padding-bottom: 80px
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #2a902f, #45c06d);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    /* Container */
+    .cart-container {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    /* Cart Item */
+    .cart-item {
+      background: #fff;
+      padding: 18px;
+      margin-bottom: 15px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qty-control {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .qty-control button {
+      background: #2a902f;
+      color: #fff;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .remove {
+      background: none;
+      border: none;
+      color: #e23744;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Empty Cart */
+    .empty-box {
+      text-align: center;
+      background: #fff;
+      padding: 50px 20px;
+      border-radius: 22px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .1);
+      animation: fadeUp .6s ease;
+    }
+
+    .empty-box h2 {
+      margin: 15px 0;
+      color: #2a902f
+    }
+
+    .empty-box p {
+      color: #666;
+      margin-bottom: 20px
+    }
+
+    .empty-box a {
+      display: inline-block;
+      background: #2a902f;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Total */
+    .total {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    /* Payment */
+    .payment-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+      display: none;
+    }
+
+    .payment-box h3 {
+      color: #2a902f;
+      margin-bottom: 12px
+    }
+
+    .payment-option {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Order */
+    .order-section {
+      text-align: right;
+      margin: 20px;
+      display: none;
+    }
+
+    .place-order-btn {
+      background: #2a902f;
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal.show {
+      display: flex
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 320px;
+    }
+
+    .qr {
+      width: 200px;
+      height: 200px;
+      margin: 15px auto;
+      background: repeating-linear-gradient(45deg, #000, #000 6px, #fff 6px, #fff 12px);
+    }
+
+    /* Animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h2>Your Cart</h2>
+    <a href="index.html">← Shop More</a>
+  </div>
+
+  <div id="cartContainer" class="cart-container"></div>
+  <div id="total" class="cart-container total"></div>
+
+  <!-- PAYMENT -->
+  <div id="paymentBox" class="payment-box">
+    <h3>Payment Method</h3>
+    <label class="payment-option">
+      <input type="radio" name="payment" value="COD"> Cash on Delivery
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="payment" value="UPI"> UPI (Google Pay / PhonePe)
+    </label>
+  </div>
+
+  <div id="orderSection" class="order-section">
+    <button id="placeOrderBtn" class="place-order-btn">Place Order</button>
+  </div>
+
+  <!-- UPI MODAL -->
+  <div id="upiModal" class="modal">
+    <div class="modal-box">
+      <h2>Scan & Pay</h2>
+      <div class="qr"></div>
+      <button onclick="confirmUPI()" class="place-order-btn">Payment Done</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="successModal" class="modal">
+    <div class="modal-box">
+      <h2>✅ Order Placed!</h2>
+      <p>Redirecting to profile...</p>
+    </div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const container = document.getElementById("cartContainer");
+    const totalBox = document.getElementById("total");
+    const paymentBox = document.getElementById("paymentBox");
+    const orderSection = document.getElementById("orderSection");
+
+    function renderCart() {
+      container.innerHTML = "";
+      totalBox.textContent = "";
+
+      if (cart.length === 0) {
+        paymentBox.style.display = "none";
+        orderSection.style.display = "none";
+
+        container.innerHTML = `
+      <div class="empty-box">
+        <div style="font-size:60px">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven’t added anything yet</p>
+        <a href="index.html">Start Shopping</a>
+      </div>
+    `;
+        return;
+      }
+
+      paymentBox.style.display = "block";
+      orderSection.style.display = "block";
+
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price * item.qty;
+        container.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <h3>${item.name}</h3>
+          <p>₹${item.price} × ${item.qty}</p>
+        </div>
+        <div class="qty-control">
+          <button onclick="changeQty(${i},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${i},1)">+</button>
+        </div>
+        <button class="remove" onclick="removeItem(${i})">Remove</button>
+      </div>
+    `;
+      });
+
+      totalBox.textContent = "Total: ₹" + total;
+    }
+
+    function changeQty(i, c) {
+      cart[i].qty += c;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      saveCart();
+    }
+    function removeItem(i) { cart.splice(i, 1); saveCart() }
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    document.getElementById("placeOrderBtn").onclick = () => {
+      const pay = document.querySelector('input[name="payment"]:checked');
+      if (!pay) { alert("Select payment method"); return; }
+      if (pay.value === "UPI") document.getElementById("upiModal").classList.add("show");
+      else finalizeOrder("Cash on Delivery");
+    };
+
+    function confirmUPI() {
+      document.getElementById("upiModal").classList.remove("show");
+      finalizeOrder("UPI");
+    }
+
+    function finalizeOrder(method) {
+      const user = JSON.parse(localStorage.getItem("currentUser"));
+      if (!user) { window.location.href = "login-signup.html"; return; }
+
+      const orders = JSON.parse(localStorage.getItem("greenBasketOrders")) || [];
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      orders.push({
+        mobile: user.mobile,
+        date: new Date().toLocaleString(),
+        items: [...cart],
+        total,
+        payment: method
+      });
+
+      localStorage.setItem("greenBasketOrders", JSON.stringify(orders));
+      localStorage.removeItem("cart");
+      cart = [];
+      renderCart();
+
+      document.getElementById("successModal").classList.add("show");
+      setTimeout(() => window.location.href = "profile.html", 2000);
+    }
+
+    renderCart();
+  </script>
+
+</body>
+
+</html>

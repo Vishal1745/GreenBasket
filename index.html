@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>GreenBasket | Fresh Vegetables & Fruits Delivery</title>
+  <meta name="description"
+    content="GreenBasket delivers fresh vegetables, fruits, and organic produce to your doorstep. Healthy, fresh, and affordable." />
+  <meta name="keywords"
+    content="vegetables delivery, fruits delivery, organic vegetables, online grocery, GreenBasket" />
+  <meta name="author" content="GreenBasket" />
+
+  <!-- Open Graph for SEO -->
+  <meta property="og:title" content="GreenBasket – Fresh Fruits & Vegetables" />
+  <meta property="og:description" content="Order fresh vegetables and fruits online from GreenBasket." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f6f9f7;
+      color: #333;
+    }
+
+    /* Navbar */
+    header {
+      background: #2a902f;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .3px;
+    }
+
+
+    nav ul {
+      transition: all 0.3s ease;
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Mobile Menu Button */
+    .menu-btn {
+      display: none;
+      font-size: 24px;
+      color: #fff;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #3c8d40, #66bb6a);
+      padding: 10px 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero-text p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 20px;
+    }
+
+    .section h2 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.3);
+    }
+
+    .card img {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+
+    .fade-up {
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(5px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+    }
+
+
+    .feature:hover {
+      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.3);
+    }
+
+
+    /* Offer Banner */
+    .offer-banner {
+      background: #c8e6c9;
+      padding: 30px 20px;
+      text-align: center;
+      margin: 30px 20px;
+      border-radius: 15px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.03);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+
+    footer {
+      background: #1b5e20;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+
+    /* Responsive Navbar */
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 65px;
+        right: 7px;
+        background: #2e7d32;
+        flex-direction: column;
+        width: 200px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        display: none;
+        /* hidden until hamburger click */
+        padding: 10px 0;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        text-align: right;
+        padding: 10px 12px;
+      }
+
+      .menu-btn {
+        display: block;
+        /* show hamburger on mobile */
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-logo">GB</span>
+      <span class="logo-text">GreenBasket</span>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav>
+      <ul id="menu" onclick="this.classList.remove('show')">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">My profile</a></li>
+        <li><a href="login-signup.html">Login-Signup</a></li>
+        <li><a href="about.html">About-Us</a></li>
+        <li><a href="cart.html" class="cart-link">🛒 Cart <span id="cartCount">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <section class="hero fade-up">
+    <div class="hero-text">
+      <h1>Fresh Vegetables & Fruits</h1>
+      <p>Healthy, fresh, and organic groceries delivered to your doorstep.</p>
+    </div>
+  </section>
+
+  <section class="section fade-up">
+    <h2>Shop by Category</h2>
+
+    <div class="card-container">
+      <div class="card reveal"><a href="vegetables.html"><img src="images/vegetable.jpg" alt="Vegetables"></a>
+        <h3>Vegetables</h3>
+      </div>
+      <div class="card reveal"><a href="fruits.html"><img src="images/fruit.jpg" alt="Fruits"></a>
+        <h3>Fruits</h3>
+      </div>
+      <div class="card reveal"><a href="organic-vegetables.html"><img src="images/organic.jpg"
+            alt="Organic vegetables"></a>
+        <h3>Organic</h3>
+      </div>
+      <div class="card reveal"><a href="leafy-greens.html"><img src="images/leafy-green.jpg" alt="Leafy greens"></a>
+        <h3>Leafy Greens</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Why Choose GreenBasket?</h2>
+
+    <div class="card-container">
+      <div class="card feature">
+        <h3>🥕 Farm Fresh</h3>
+        <p>Directly sourced from local farms</p>
+      </div>
+      <div class="card feature">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Same-day delivery available</p>
+      </div>
+      <div class="card feature">
+        <h3>💰 Affordable</h3>
+        <p>Best prices guaranteed</p>
+      </div>
+      <div class="card feature">
+        <h3>🧼 Hygienic</h3>
+        <p>Clean & safe packaging</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="offer-banner">
+    <h2>🎉 Flat 20% OFF</h2>
+    <p>on your first order</p>
+  </div>
+
+  <footer>
+    <p>© 2026 GreenBasket</p>
+    <p>📞 +91 98765 43210 | 📧 support@greenbasket.com</p>
+  </footer>
+
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('show');
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const countEl = document.getElementById("cartCount");
+      if (countEl) {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        countEl.textContent = totalQty;
+      }
+    }
+
+    // Call it when the page loads
+    updateCartCount();
+
+
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elTop = el.getBoundingClientRect().top;
+        if (elTop < windowHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+
+
+  </script>
+
+
+</body>
+
+</html>

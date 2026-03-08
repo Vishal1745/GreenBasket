@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | GreenBasket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  background:linear-gradient(135deg,#2a902f,#66bb6a);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.login-box{
+  background:#fff;
+  padding:30px;
+  width:90%;
+  max-width:380px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  text-align:center;
+}
+
+.logo{
+  width:60px;height:60px;
+  background:#2a902f;
+  color:#fff;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:20px;
+  margin:0 auto 15px;
+}
+
+h2{color:#2a902f;margin-bottom:20px}
+
+input{
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  font-size:15px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#2a902f;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.error{
+  color:#e23744;
+  margin-top:10px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <div class="logo">GB</div>
+  <h2>Admin Login</h2>
+
+  <input type="text" id="username" placeholder="Admin Username">
+  <input type="password" id="password" placeholder="Admin Password">
+  <button onclick="login()">Login</button>
+
+  <p id="error" class="error"></p>
+</div>
+
+<script>
+/* 🔐 ADMIN CREDENTIALS (CHANGE IF YOU WANT) */
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin123";
+
+function login(){
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+
+  if(u === ADMIN_USER && p === ADMIN_PASS){
+    localStorage.setItem("isAdmin", "true");
+    window.location.href = "admin.html";
+  }else{
+    document.getElementById("error").textContent = "Invalid admin credentials";
+  }
+}
+</script>
+
+</body>
+</html>

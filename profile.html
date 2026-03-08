@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | GreenBasket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Poppins, sans-serif;
+    }
+
+    body {
+      background: #f2f6f3;
+      min-height: 100vh;
+    }
+
+    /* ===== TOP BAR ===== */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #2a902f, #44c56d);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      color: #2a902f;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    /* ===== DASHBOARD ===== */
+    /* DASHBOARD WRAPPER */
+    .dashboard {
+      max-width: 1200px;
+      margin: 25px auto;
+      padding: 15px;
+      display: flex;
+      gap: 25px;
+    }
+
+    /* PROFILE SIDE */
+    .profile-side {
+      flex-shrink: 0;
+      width: 260px;
+      position: fixed;
+      top: 80px;
+      left: 20px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 400px;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      padding-left: 300px;
+      /* matches sidebar width + spacing */
+    }
+
+    /* MOBILE ADJUSTMENTS */
+    @media (max-width: 900px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .profile-side {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+      }
+
+      .main-content {
+        padding-left: 0;
+        margin-top: 20px;
+      }
+    }
+
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a902f, #7be3a6);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .profile-side h3,
+    .profile-side p {
+      text-align: center;
+      word-wrap: break-word;
+    }
+
+    #pMobile,
+    #pAddress {
+      font-size: 16px;
+      margin-top: 10px;
+      text-align: left;
+      width: 100%;
+      padding-left: 10px;
+      box-sizing: border-box;
+    }
+
+    .edit-btn {
+      margin-top: auto;
+      background: #2a902f;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .logout-btn {
+      background: #e23744;
+      margin-top: 10px;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .stat {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+    }
+
+    .stat h1 {
+      color: #2a902f;
+    }
+
+    .section-title {
+      margin: 25px 0 15px;
+      color: #2a902f;
+      font-weight: 700;
+    }
+
+    /* ===== ORDERS ===== */
+    .order {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .total {
+      margin-top: 8px;
+      color: #2a902f;
+      font-weight: 700;
+    }
+
+    .order-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .delete-order {
+      background: #e23744;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* ===== MODALS ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 380px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .close-btn {
+      margin-top: 12px;
+      background: #ccc;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #passMsg,
+    #editMsg {
+      font-size: 13px;
+      color: red;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    #passMsg.success,
+    #editMsg.success {
+      color: green;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="app-bar">
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="logo">GB</div>
+      <h3>My Profile</h3>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard">
+
+    <!-- PROFILE SIDE -->
+    <div class="profile-side">
+      <div class="avatar" id="avatar"></div>
+      <h3 id="pName"></h3>
+      <p id="pMobile"></p>
+      <p id="pAddress"></p>
+      <button class="edit-btn" onclick="openSettings()">⚙️ Settings</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <div>
+        <div class="stats">
+          <div class="stat">
+            <h1 id="totalOrders">0</h1>
+            <p>Total Orders</p>
+          </div>
+          <div class="stat">
+            <h1 id="deliveredOrders">0</h1>
+            <p>Delivered</p>
+          </div>
+          <div class="stat">
+            <h1 id="pendingOrders">0</h1>
+            <p>Pending</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">Order History</h3>
+        <div id="orders"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="modal">
+      <div class="modal-box">
+        <button class="edit-btn" onclick="openEditProfile()">✏️ Edit Profile</button><br><br>
+        <button class="edit-btn" onclick="openPassword()">🔒 Change Password</button><br><br>
+        <button class="close-btn" onclick="closeSettings()">Close</button>
+      </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editProfileModal" class="modal">
+      <div class="modal-box">
+        <h3>Edit Profile</h3><br>
+        <div class="input-group">
+          <label>Name</label>
+          <input id="editName">
+        </div>
+        <div class="input-group">
+          <label>Mobile</label>
+          <input id="editMobile" disabled>
+        </div>
+        <div class="input-group">
+          <label>Address</label>
+          <input id="editAddress">
+        </div>
+        <p id="editMsg"></p>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="edit-btn" onclick="saveProfile()">Save</button>
+          <button class="close-btn" onclick="closeEditProfile()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div id="passwordModal" class="modal">
+      <div class="modal-box">
+        <h3>Change Password</h3><br>
+        <div class="input-group">
+          <label>Old Password</label>
+          <input type="password" id="oldPass">
+        </div>
+        <div class="input-group">
+          <label>New Password</label>
+          <input type="password" id="newPass">
+        </div>
+        <div class="input-group">
+          <label>Confirm New Password</label>
+          <input type="password" id="confirmPass">
+        </div>
+        <p id="passMsg"></p>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="close-btn" onclick="closePassword()">Cancel</button>
+          <button class="edit-btn" onclick="changePassword()">Update</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const CURRENT_USER = "currentUser";
+      const USERS_KEY = "greenBasketUsers";
+      const ORDERS_KEY = "greenBasketOrders";
+
+      let user = JSON.parse(localStorage.getItem(CURRENT_USER));
+      if (!user) location.href = "login-signup.html";
+
+      const avatarEl = document.getElementById("avatar");
+      const pNameEl = document.getElementById("pName");
+      const pMobileEl = document.getElementById("pMobile");
+      const pAddressEl = document.getElementById("pAddress");
+      const ordersDiv = document.getElementById("orders");
+
+      const settingsModal = document.getElementById("settingsModal");
+      const editProfileModal = document.getElementById("editProfileModal");
+      const passwordModal = document.getElementById("passwordModal");
+
+      const editName = document.getElementById("editName");
+      const editMobile = document.getElementById("editMobile");
+      const editAddress = document.getElementById("editAddress");
+      const editMsg = document.getElementById("editMsg");
+
+      const oldPass = document.getElementById("oldPass");
+      const newPass = document.getElementById("newPass");
+      const confirmPass = document.getElementById("confirmPass");
+      const passMsg = document.getElementById("passMsg");
+
+      function loadProfile() {
+        avatarEl.textContent = user.name[0].toUpperCase();
+        pNameEl.textContent = user.name;
+        pMobileEl.textContent = "📞 " + user.mobile;
+        pAddressEl.textContent = "📍 " + user.address;
+
+        let orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+        let userOrders = orders.filter(o => o.mobile === user.mobile);
+
+        document.getElementById("totalOrders").textContent = userOrders.length;
+        document.getElementById("deliveredOrders").textContent = userOrders.filter(o => o.status === "delivered").length;
+        document.getElementById("pendingOrders").textContent = userOrders.filter(o => o.status !== "delivered").length;
+
+        ordersDiv.innerHTML = userOrders.slice().reverse().map((o, i) => `
+          <div class="order">
+            <div class="order-header">
+              <span>Order #${userOrders.length - i}</span>
+              <span>${o.date}</span>
+            </div>
+            
+            <!-- ITEMS LIST -->
+            <div class="order-items">
+              ${o.items.map(item => `<p>• ${item.name} × ${item.qty}</p>`).join('')}
+            </div>
+            
+            <p class="total">₹${o.total}</p>
+            
+            <div class="order-actions">
+              <span>${o.payment || "COD"}</span>
+              <button class="delete-order" onclick="deleteOrder(${i})">Delete</button>
+            </div>
+          </div>`).join("");
+
+      }
+
+      loadProfile();
+
+      function logout() {
+        localStorage.removeItem(CURRENT_USER);
+        location.href = "login-signup.html";
+      }
+
+      function openSettings() { settingsModal.classList.add("show"); }
+      function closeSettings() { settingsModal.classList.remove("show"); }
+
+      function openEditProfile() {
+        closeSettings();
+        editName.value = user.name;
+        editMobile.value = user.mobile;
+        editAddress.value = user.address;
+        editMsg.textContent = "";
+        editProfileModal.classList.add("show");
+      }
+
+      function closeEditProfile() { editProfileModal.classList.remove("show"); }
+
+      function saveProfile() {
+        let newName = editName.value.trim();
+        let newAddress = editAddress.value.trim();
+        if (!newName || !newAddress) {
+          editMsg.textContent = "Name and Address cannot be empty";
+          editMsg.classList.remove("success");
+          return;
+        }
+        user.name = newName;
+        user.address = newAddress;
+
+        let users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+        let idx = users.findIndex(u => u.mobile === user.mobile);
+        if (idx !== -1) users[idx] = user;
+
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        localStorage.setItem(CURRENT_USER, JSON.stringify(user));
+
+        editMsg.textContent = "Profile updated successfully";
+        editMsg.classList.add("success");
+        loadProfile();
+        setTimeout(closeEditProfile, 1000);
+      }
+
+      function openPassword() {
+        closeSettings();
+        oldPass.value = newPass.value = confirmPass.value = "";
+        passMsg.textContent = "";
+        passwordModal.classList.add("show");
+      }
+
+      function closePassword() { passwordModal.classList.remove("show"); }
+
+      function changePassword() {
+        if (!oldPass.value || !newPass.value || !confirmPass.value) {
+          passMsg.textContent = "All fields are required";
+          passMsg.classList.remove("success");
+          return;
+        }
+        if (oldPass.value !== (user.password || "")) {
+          passMsg.textContent = "Old password is incorrect";
+          passMsg.classList.remove("success");
+          return;
+        }
+        if (newPass.value !== confirmPass.value) {
+          passMsg.textContent = "New passwords do not match";
+          passMsg.classList.remove("success");
+          return;
+        }
+        user.password = newPass.value;
+
+        let users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+        let idx = users.findIndex(u => u.mobile === user.mobile);
+        if (idx !== -1) users[idx] = user;
+
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        localStorage.setItem(CURRENT_USER, JSON.stringify(user));
+
+        passMsg.textContent = "Password updated successfully";
+        passMsg.classList.add("success");
+        setTimeout(closePassword, 1000);
+      }
+
+      function deleteOrder(i) {
+        let orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+        let userOrders = orders.filter(o => o.mobile === user.mobile).slice().reverse();
+        let orderToDelete = userOrders[i];
+
+        orders = orders.filter(o => o !== orderToDelete);
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+        loadProfile();
+      }
+    </script>
+</body>
+
+</html>

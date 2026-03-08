@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Vegetables | GreenBasket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6f9f7;
+      color: #333;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: #2a902f;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      top: 0;
+      position: sticky;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .3px;
+    }
+
+    .cart-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart-link span {
+      background: #e23744;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* ===== Page Title ===== */
+    .page-title {
+      text-align: center;
+      padding: 30px 10px 20px;
+    }
+
+    .page-title h1 {
+      color: #2a902f;
+      font-size: 32px;
+    }
+
+    .page-title p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    /* ===== Grid ===== */
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.3);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(5px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .card h3 {
+      margin-bottom: 6px;
+    }
+
+    .price {
+      color: #2a902f;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #c8e6c9;
+      color: #1b5e20;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2a902f;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ===== Mobile ===== */
+    @media(max-width:600px) {
+      .page-title h1 {
+        font-size: 26px;
+      }
+    }
+
+    /* ===== Mobile: 2 items per row ===== */
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .card img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .card h3 {
+        font-size: 14px;
+      }
+
+      .price {
+        font-size: 13px;
+      }
+
+      .card button {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">GB</div>
+      <span class="logo-text">GreenBasket</span>
+    </div>
+    <a href="cart.html" class="cart-link">
+      Cart <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <div class="page-title">
+    <h1>Organic Vegetables</h1>
+    <p>Chemical-free • Farm fresh • Certified organic</p>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search vegetables..." onkeyup="searchItems()" />
+  </div>
+
+
+  <div class="grid">
+
+    <!-- 20 ORGANIC VEGETABLE ITEMS -->
+    <div class="card reveal">
+      <img src="images/vegetables-img/aloo.jpg" alt="organic aloo">
+      <h3>Organic Aloo</h3>
+      <div class="price">₹45 / kg</div>
+      <button onclick="addToCart('Organic Aloo',45)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/tamatar.webp" alt="organic tamatar">
+      <h3>Organic Tamatar</h3>
+      <div class="price">₹50 / kg</div>
+      <button onclick="addToCart('Organic Tamatar',50)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/pyaz.jpg" alt="organic pyaaz">
+      <h3>Organic Pyaaz</h3>
+      <div class="price">₹55 / kg</div>
+      <button onclick="addToCart('Organic Pyaaz',55)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/gajar.jpg" alt="organic gajar">
+      <h3>Organic Gajar</h3>
+      <div class="price">₹60 / kg</div>
+      <button onclick="addToCart('Organic Gajar',60)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/bhindi.jpg" alt="organic bhindi">
+      <h3>Organic Bhindi</h3>
+      <div class="price">₹80 / kg</div>
+      <button onclick="addToCart('Organic Bhindi',80)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/baigan.webp" alt="organic baingan">
+      <h3>Organic Baingan</h3>
+      <div class="price">₹65 / kg</div>
+      <button onclick="addToCart('Organic Baingan',65)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/lauki.jpg" alt="organic lauki">
+      <h3>Organic Lauki</h3>
+      <div class="price">₹50 / piece</div>
+      <button onclick="addToCart('Organic Lauki',50)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/karela.jpg" alt="organic karela">
+      <h3>Organic Karela</h3>
+      <div class="price">₹85 / kg</div>
+      <button onclick="addToCart('Organic Karela',85)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/tinda.jpg" alt="organic tinda">
+      <h3>Organic Tinda</h3>
+      <div class="price">₹70 / kg</div>
+      <button onclick="addToCart('Organic Tinda',70)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/Parwal.jpg" alt="organic parwal">
+      <h3>Organic Parwal</h3>
+      <div class="price">₹90 / kg</div>
+      <button onclick="addToCart('Organic Parwal',90)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/mooli.jpg" alt="organic mooli">
+      <h3>Organic Mooli</h3>
+      <div class="price">₹55 / kg</div>
+      <button onclick="addToCart('Organic Mooli',55)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/shalgam.jpg" alt="organic shalgam">
+      <h3>Organic Shalgam</h3>
+      <div class="price">₹60 / kg</div>
+      <button onclick="addToCart('Organic Shalgam',60)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/Chukandar.jpg" alt="organic chukandar">
+      <h3>Organic Chukandar</h3>
+      <div class="price">₹65 / kg</div>
+      <button onclick="addToCart('Organic Chukandar',65)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/adrak.jpg" alt="organic adrak">
+      <h3>Organic Adrak</h3>
+      <div class="price">₹140 / kg</div>
+      <button onclick="addToCart('Organic Adrak',140)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/lehsun.jpg" alt="organic lehsun">
+      <h3>Organic Lehsun</h3>
+      <div class="price">₹220 / kg</div>
+      <button onclick="addToCart('Organic Lehsun',220)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/haldi.jpg" alt="organic haldi">
+      <h3>Organic Haldi</h3>
+      <div class="price">₹180 / kg</div>
+      <button onclick="addToCart('Organic Haldi',180)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/shimla mirch.jpg" alt="organic shimla mirch">
+      <h3>Organic Shimla Mirch</h3>
+      <div class="price">₹110 / kg</div>
+      <button onclick="addToCart('Organic Shimla Mirch',110)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/kheera.jpg" alt="organic kheera">
+      <h3>Organic Kheera</h3>
+      <div class="price">₹45 / kg</div>
+      <button onclick="addToCart('Organic Kheera',45)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/arbi.jpg" alt="organic arbi">
+      <h3>Organic Arbi</h3>
+      <div class="price">₹75 / kg</div>
+      <button onclick="addToCart('Organic Arbi',75)">Add to Cart</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/vegetables-img/matar.jpg" alt="organic matar">
+      <h3>Organic matar</h3>
+      <div class="price">₹60 / kg</div>
+      <button onclick="addToCart('Organic matar',60)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function addToCart(name, price) {
+      const item = cart.find(i => i.name === name);
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    updateCartCount();
+
+    function revealOnScroll() {
+      document.querySelectorAll(".reveal").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
