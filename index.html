@@ -5,20 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO Meta Tags -->
   <title>GreenBasket | Fresh Vegetables & Fruits Delivery</title>
-  <meta name="description"
-    content="GreenBasket delivers fresh vegetables, fruits, and organic produce to your doorstep. Healthy, fresh, and affordable." />
-  <meta name="keywords"
-    content="vegetables delivery, fruits delivery, organic vegetables, online grocery, GreenBasket" />
-  <meta name="author" content="GreenBasket" />
 
-  <!-- Open Graph for SEO -->
-  <meta property="og:title" content="GreenBasket – Fresh Fruits & Vegetables" />
-  <meta property="og:description" content="Order fresh vegetables and fruits online from GreenBasket." />
-  <meta property="og:type" content="website" />
-
-  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -30,11 +18,12 @@
     }
 
     body {
-      background-color: #f6f9f7;
+      background: #f6f9f7;
       color: #333;
     }
 
     /* Navbar */
+
     header {
       background: #2a902f;
       padding: 12px 16px;
@@ -69,12 +58,9 @@
       font-size: 24px;
       font-weight: 700;
       color: #fff;
-      letter-spacing: .3px;
     }
 
-
     nav ul {
-      transition: all 0.3s ease;
       list-style: none;
       display: flex;
       gap: 20px;
@@ -86,7 +72,8 @@
       font-weight: 500;
     }
 
-    /* Mobile Menu Button */
+    /* Mobile Menu */
+
     .menu-btn {
       display: none;
       font-size: 24px;
@@ -95,10 +82,11 @@
       margin-left: auto;
     }
 
-    /* Hero Section */
+    /* Hero */
+
     .hero {
       background: linear-gradient(to right, #3c8d40, #66bb6a);
-      padding: 10px 5px;
+      padding: 40px 15px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -122,6 +110,7 @@
     }
 
     /* Sections */
+
     .section {
       padding: 40px 20px;
     }
@@ -132,6 +121,8 @@
       margin-bottom: 30px;
       font-size: 28px;
     }
+
+    /* Cards */
 
     .card-container {
       display: grid;
@@ -145,7 +136,7 @@
       padding: 20px;
       text-align: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s;
+      transition: 0.3s;
     }
 
     .card:hover {
@@ -157,6 +148,8 @@
       width: 100px;
       margin-bottom: 10px;
     }
+
+    /* Animation */
 
     .fade-up {
       animation: fadeUp 1s ease forwards;
@@ -177,20 +170,15 @@
     .reveal {
       opacity: 0;
       transform: translateY(5px);
-      transition: all 0.8s ease;
+      transition: 0.8s;
     }
 
     .reveal.active {
       opacity: 1;
     }
 
-
-    .feature:hover {
-      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.3);
-    }
-
-
     /* Offer Banner */
+
     .offer-banner {
       background: #c8e6c9;
       padding: 30px 20px;
@@ -214,6 +202,7 @@
       }
     }
 
+    /* Footer */
 
     footer {
       background: #1b5e20;
@@ -223,9 +212,10 @@
       font-size: 14px;
     }
 
+    /* Mobile Navbar */
 
-    /* Responsive Navbar */
-    @media (max-width: 768px) {
+    @media (max-width:768px) {
+
       nav ul {
         position: absolute;
         top: 65px;
@@ -236,7 +226,6 @@
         border-radius: 12px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         display: none;
-        /* hidden until hamburger click */
         padding: 10px 0;
       }
 
@@ -251,18 +240,43 @@
 
       .menu-btn {
         display: block;
-        /* show hamburger on mobile */
       }
+
+    }
+
+    /* MOBILE CATEGORY FIX */
+
+    @media (max-width:600px) {
+
+      .card-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .card img {
+        width: 80px;
+      }
+
+      .hero-text h1 {
+        font-size: 28px;
+      }
+
+      .hero-text p {
+        font-size: 14px;
+      }
+
     }
   </style>
-
-  <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
   <header>
+
     <div class="brand">
       <span class="brand-logo">GB</span>
       <span class="logo-text">GreenBasket</span>
@@ -272,114 +286,156 @@
 
     <nav>
       <ul id="menu" onclick="this.classList.remove('show')">
+
         <li><a href="index.html">Home</a></li>
         <li><a href="profile.html">My profile</a></li>
         <li><a href="login-signup.html">Login-Signup</a></li>
         <li><a href="about.html">About-Us</a></li>
-        <li><a href="cart.html" class="cart-link">🛒 Cart <span id="cartCount">0</span></a></li>
+        <li><a href="cart.html">🛒 Cart <span id="cartCount">0</span></a></li>
+
       </ul>
     </nav>
+
   </header>
 
-
   <section class="hero fade-up">
+
     <div class="hero-text">
       <h1>Fresh Vegetables & Fruits</h1>
       <p>Healthy, fresh, and organic groceries delivered to your doorstep.</p>
     </div>
+
   </section>
 
   <section class="section fade-up">
+
     <h2>Shop by Category</h2>
 
     <div class="card-container">
-      <div class="card reveal"><a href="vegetables.html"><img src="images/vegetable.jpg" alt="Vegetables"></a>
+
+      <div class="card reveal">
+        <a href="vegetables.html">
+          <img src="images/vegetable.jpg">
+        </a>
         <h3>Vegetables</h3>
       </div>
-      <div class="card reveal"><a href="fruits.html"><img src="images/fruit.jpg" alt="Fruits"></a>
+
+      <div class="card reveal">
+        <a href="fruits.html">
+          <img src="images/fruit.jpg">
+        </a>
         <h3>Fruits</h3>
       </div>
-      <div class="card reveal"><a href="organic-vegetables.html"><img src="images/organic.jpg"
-            alt="Organic vegetables"></a>
+
+      <div class="card reveal">
+        <a href="organic-vegetables.html">
+          <img src="images/organic.jpg">
+        </a>
         <h3>Organic</h3>
       </div>
-      <div class="card reveal"><a href="leafy-greens.html"><img src="images/leafy-green.jpg" alt="Leafy greens"></a>
+
+      <div class="card reveal">
+        <a href="leafy-greens.html">
+          <img src="images/leafy-green.jpg">
+        </a>
         <h3>Leafy Greens</h3>
       </div>
+
     </div>
+
   </section>
 
   <section class="section">
+
     <h2>Why Choose GreenBasket?</h2>
 
     <div class="card-container">
-      <div class="card feature">
+
+      <div class="card">
         <h3>🥕 Farm Fresh</h3>
         <p>Directly sourced from local farms</p>
       </div>
-      <div class="card feature">
+
+      <div class="card">
         <h3>🚚 Fast Delivery</h3>
         <p>Same-day delivery available</p>
       </div>
-      <div class="card feature">
+
+      <div class="card">
         <h3>💰 Affordable</h3>
         <p>Best prices guaranteed</p>
       </div>
-      <div class="card feature">
+
+      <div class="card">
         <h3>🧼 Hygienic</h3>
         <p>Clean & safe packaging</p>
       </div>
+
     </div>
+
   </section>
 
   <div class="offer-banner">
+
     <h2>🎉 Flat 20% OFF</h2>
     <p>on your first order</p>
+
   </div>
 
   <footer>
+
     <p>© 2026 GreenBasket</p>
     <p>📞 +91 98765 43210 | 📧 support@greenbasket.com</p>
+
   </footer>
 
-
   <script>
+
     function toggleMenu() {
-      document.getElementById('menu').classList.toggle('show');
+      document.getElementById("menu").classList.toggle("show");
     }
 
     function updateCartCount() {
+
       const cart = JSON.parse(localStorage.getItem("cart")) || [];
       const countEl = document.getElementById("cartCount");
+
       if (countEl) {
+
         const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
         countEl.textContent = totalQty;
+
       }
+
     }
 
-    // Call it when the page loads
     updateCartCount();
 
-
     function revealOnScroll() {
+
       const reveals = document.querySelectorAll(".reveal");
+
       reveals.forEach(el => {
+
         const windowHeight = window.innerHeight;
         const elTop = el.getBoundingClientRect().top;
+
         if (elTop < windowHeight - 100) {
+
           el.classList.add("active");
+
         }
+
       });
+
     }
 
     window.addEventListener("scroll", revealOnScroll);
     revealOnScroll();
 
-
-
   </script>
-
 
 </body>
 
 </html>
+```
